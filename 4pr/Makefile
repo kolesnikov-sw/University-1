@@ -7,7 +7,7 @@ LAB1 = 1lab/task1 1lab/task2 1lab/task3
 LAB2 = 2pr/task1 2pr/task2 2pr/task3
 SHARED = 3pr/libarray.so 3pr/libmatrix.so
 
-.PHONY: all lab1 lab2 lab3 libs
+.PHONY: all lab1 lab2 lab3 libs clean
 all: lab1 lab2 lab3
 
 lab1: $(LAB1)
@@ -61,3 +61,7 @@ $(SHARED:%=%.1.0): 3pr/lib%.so.1.0: 3pr/%.o
 
 %.o: %.c
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+
+clean:
+	$(RM) $(LAB1) $(LAB2) 3pr/app 1lab/*.o 2pr/*.o 3pr/*.o \
+		1lab/libarray.a 2pr/libstrio.a $(SHARED) $(SHARED:%=%.1) $(SHARED:%=%.1.0)
