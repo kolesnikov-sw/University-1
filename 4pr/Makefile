@@ -7,8 +7,8 @@ LAB1 = 1lab/task1 1lab/task2 1lab/task3
 LAB2 = 2pr/task1 2pr/task2 2pr/task3
 SHARED = 3pr/libarray.so 3pr/libmatrix.so
 
-.PHONY: all lab1 lab2 libs
-all: lab1 lab2
+.PHONY: all lab1 lab2 lab3 libs
+all: lab1 lab2 lab3
 
 lab1: $(LAB1)
 
@@ -37,6 +37,13 @@ lab2: $(LAB2)
 	$(AR) rcs $@ $^
 
 2pr/task3.o 2pr/string_io.o: 2pr/string_io.h
+
+lab3: 3pr/app
+
+3pr/app: 3pr/main.o 3pr/load.o | $(SHARED)
+	$(CC) $(LDFLAGS) -o $@ $^ -ldl
+
+3pr/main.o 3pr/load.o: 3pr/load.h
 
 libs: $(SHARED)
 
